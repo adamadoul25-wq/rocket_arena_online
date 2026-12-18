@@ -1,0 +1,31 @@
+ROCKET ARENA 3D — MULTIJUGADOR ONLINE 1 VS 1
+
+QUÉ INCLUYE
+- index.html: página principal.
+- juego.html: juego 3D, práctica contra CPU y multijugador online.
+- server.js: servidor Node.js y salas de emparejamiento.
+- package.json: dependencias y comando de arranque.
+- render.yaml: configuración para desplegar en Render.
+
+CÓMO PROBAR EN TU ORDENADOR
+1. Instala Node.js 18 o una versión más reciente.
+2. Abre una terminal dentro de esta carpeta.
+3. Ejecuta: npm install
+4. Ejecuta: npm start
+5. Abre http://localhost:3000 en el navegador.
+6. Abre la misma dirección en otro dispositivo o en otra ventana privada.
+7. En ambos, entra al juego y pulsa “JUGAR ONLINE 1 VS 1”.
+   El servidor empareja a los dos jugadores cuando ambos están buscando.
+
+CÓMO PUBLICARLO PARA JUGAR POR INTERNET (RENDER)
+1. Sube toda esta carpeta a un repositorio de GitHub (no solo public/index.html).
+2. En Render, crea un nuevo servicio usando ese repositorio o usa el Blueprint del archivo render.yaml.
+3. Render instalará socket.io con `npm install` y ejecutará `npm start`.
+4. Cuando termine, Render te dará una dirección https://...onrender.com.
+5. Comparte esa dirección. Los dos jugadores deben abrirla y buscar partida.
+
+IMPORTANTE
+- Este proyecto necesita un servidor Node.js activo. Netlify Drop y GitHub Pages por sí solos no pueden ejecutar server.js.
+- El juego utiliza Three.js desde una CDN y requiere conexión a Internet.
+- El servidor empareja dos jugadores y retransmite sus estados. El primer jugador de la sala sincroniza el balón y el marcador; es una implementación multijugador inicial, no un motor competitivo antitrampas ni un clon exacto de Rocket League.
+- En el plan gratuito de algunos alojamientos, el servidor puede tardar un poco en despertar después de estar inactivo.
